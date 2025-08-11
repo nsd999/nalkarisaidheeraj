@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WELCOME TO DJ GAMES</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #000;
+            font-family: 'Orbitron', monospace;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(45deg, #000033, #000066, #000033);
+            animation: backgroundPulse 4s ease-in-out infinite;
+        }
+
+        .welcome-container {
+            text-align: center;
+            z-index: 10;
+        }
+
+        .title {
+            font-size: 72px;
+            font-weight: 900;
+            color: #00ffff;
+            text-shadow: 
+                0 0 10px #00ffff,
+                0 0 20px #00ffff,
+                0 0 30px #00ffff,
+                0 0 40px #0088ff,
+                0 0 70px #0088ff,
+                0 0 80px #0088ff,
+                0 0 100px #0088ff;
+            margin-bottom: 40px;
+            animation: neonFlicker 2s infinite alternate;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .subtitle {
+            font-size: 24px;
+            color: #ff0080;
+            text-shadow: 0 0 10px #ff0080;
+            margin-bottom: 60px;
+            animation: pulse 2s infinite;
+            letter-spacing: 2px;
+        }
+
+        .enter-btn {
+            font-family: 'Orbitron', monospace;
+            font-size: 28px;
+            font-weight: 700;
+            padding: 20px 50px;
+            background: transparent;
+            border: 3px solid #00ffff;
+            color: #00ffff;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            box-shadow: 0 0 10px #00ffff, inset 0 0 10px rgba(0, 255, 255, 0.1);
+            animation: buttonGlow 2s infinite;
+        }
+
+        .enter-btn:hover {
+            background: #00ffff;
+            color: #000033;
+            box-shadow: 0 0 20px #00ffff, 0 0 40px #00ffff, 0 0 60px #00ffff;
+            transform: scale(1.1);
+        }
+
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #00ffff;
+            border-radius: 50%;
+            animation: float 6s infinite linear;
+        }
+
+        @keyframes neonFlicker {
+            0%, 100% {
+                text-shadow: 
+                    0 0 10px #00ffff,
+                    0 0 20px #00ffff,
+                    0 0 30px #00ffff,
+                    0 0 40px #0088ff,
+                    0 0 70px #0088ff,
+                    0 0 80px #0088ff,
+                    0 0 100px #0088ff;
+            }
+            50% {
+                text-shadow: 
+                    0 0 5px #00ffff,
+                    0 0 10px #00ffff,
+                    0 0 15px #00ffff,
+                    0 0 20px #0088ff,
+                    0 0 35px #0088ff,
+                    0 0 40px #0088ff,
+                    0 0 50px #0088ff;
+            }
+        }
+
+        @keyframes backgroundPulse {
+            0%, 100% {
+                background: linear-gradient(45deg, #000033, #000066, #000033);
+            }
+            50% {
+                background: linear-gradient(45deg, #000044, #000077, #000044);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        @keyframes buttonGlow {
+            0%, 100% {
+                box-shadow: 0 0 10px #00ffff, inset 0 0 10px rgba(0, 255, 255, 0.1);
+            }
+            50% {
+                box-shadow: 0 0 20px #00ffff, inset 0 0 20px rgba(0, 255, 255, 0.2);
+            }
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    
+    <div class="welcome-container">
+        <h1 class="title">WELCOME TO DJ GAMES</h1>
+        <p class="subtitle">Enter the Digital Realm</p>
+        <button class="enter-btn" onclick="enterGame()">ENTER GAME</button>
+    </div>
+
+    <script>
+        // Create floating particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particle.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Enter game function
+        function enterGame() {
+            window.location.href = 'flappybird3d.html';
+        }
+
+        // Initialize
+        createParticles();
+    </script>
+</body>
+</html>
